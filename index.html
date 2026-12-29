@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moto Dash</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moto Dash">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--road:#121312;--panel:#1f211f;--line:#3a3d3a;--ink:#fff;--soft:#c3c8c3;--green:#007a3d;--blue:#1257a8;--red:#c8201e;--gap:8px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--road);color:var(--ink);font:600 17px/1.25 -apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button,a,input,select{font:inherit;color:inherit}
+button,.btn{border:0;border-radius:14px;background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 14px;min-height:56px}
+button:active,.btn:active{filter:brightness(1.5)}
+:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+[hidden]{display:none!important}
+svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:fixed;inset:0;display:grid;gap:var(--gap);grid-template-columns:84px minmax(0,1fr) 216px;
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#rail{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--gap)}
+#rail button{flex-direction:column;gap:3px;padding:2px;min-height:0;font-size:13px;overflow:hidden}
+#rail span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bNav{background:var(--green)}#bCall{background:var(--blue)}
+#map{position:relative;border-radius:16px;overflow:hidden;background:#2a2d2a}
+#map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0}
+#map iframe.on{opacity:1}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#mapbar{position:absolute;left:8px;right:8px;bottom:34px;display:flex;gap:8px;pointer-events:none}
+#mapbar button{pointer-events:auto;box-shadow:0 2px 10px #0008}
+#go{background:var(--green);flex:1;font-size:19px}
+#side{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--gap)}
+#top{background:var(--panel);border-radius:16px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+#spd{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#top small{color:var(--soft);font-size:14px;display:block}
+#clock{font-size:23px;font-variant-numeric:tabular-nums;text-align:right}
+#gear{background:none;padding:0;min-height:44px;width:48px;margin-left:auto;justify-content:flex-end}
+#music{background:var(--panel);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+#now{flex:1;display:flex;gap:10px;align-items:center;background:none;padding:0;text-align:left;justify-content:flex-start;min-height:0}
+#art{width:58px;height:58px;border-radius:8px;object-fit:cover;flex:none}
+#now div{flex:1}#song{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#artist{color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ctl{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+#ctl button{background:#333633;padding:0;height:66px}#ctl #pp{background:#fff;color:#111}
+#openSp{background:#fff;color:#111}
+dialog{width:min(720px,100vw);max-width:none;height:100%;max-height:none;margin:0 auto;border:0;background:var(--road);color:var(--ink);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000c}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h2{margin:0;font-size:26px}h3{margin:24px 0 8px;font-size:19px}p{font-weight:400;color:var(--soft);margin:6px 0 10px;user-select:text;-webkit-user-select:text}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.big button{min-height:80px;font-size:21px;background:var(--c,var(--panel))}
+.row{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.row input,.row select{flex:1 1 150px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px;font-size:17px;font-weight:400}
+.item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.item span{flex:1;overflow-wrap:anywhere}
+.item button{background:none;color:#ff8f8c}
+.save{background:var(--green)}
+#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:#111;border-radius:12px;padding:12px 18px;margin:0;border:0;max-width:90vw}
+@media(orientation:portrait){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 84px}
+ #side{grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto}#map{grid-row:2}#rail{grid-row:3;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:1fr}}
+@media(max-height:350px) and (orientation:landscape){#spd{font-size:42px}#ctl button{height:56px}#art{width:46px;height:46px}}
+@media(max-width:700px) and (orientation:landscape){#app{grid-template-columns:72px minmax(0,1fr) 190px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <nav id="rail" aria-label="Shortcuts">
+  <button id="bNav"><svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4z"/></svg><span>Go to</span></button>
+  <button id="bCall"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 2a12 12 0 0 0 5.500 5.500L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call</span></button>
+  <button id="bMus"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Spotify</span></button>
+  <button id="s0"></button><button id="s1"></button>
+ </nav>
+ <main id="map">
+  <div id="msg"><span id="msgt">Tap to show the map where you are</span><button id="start" style="background:var(--green);font-size:20px;min-height:68px;padding:0 28px">Start ride</button></div>
+  <div id="mapbar" hidden><button id="follow">My position</button><button id="go" hidden>Start navigation</button></div>
+ </main>
+ <aside id="side">
+  <div id="top"><div><div id="spd">–</div><small>km/h (GPS)</small></div><div><div id="clock"></div><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
+  <div id="music">
+   <button id="now"><img id="art" alt="" hidden><div><div id="song">Spotify</div><div id="artist">Tap to open</div></div></button>
+   <div id="ctl" hidden>
+    <button id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M19 5 8 12l11 7zM5 5v14" fill="currentColor"/></svg></button>
+    <button id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="ppi" d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+    <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M5 5l11 7-11 7zM19 5v14" fill="currentColor"/></svg></button>
+   </div>
+   <button id="openSp">Open Spotify</button>
+  </div>
+ </aside>
+</div>
+
+<dialog id="dNav"><div class="head"><h2>Where to?</h2><button data-x>Close</button></div>
+ <form class="row" id="fGo"><input id="goText" placeholder="Address or place" autocomplete="off" enterkeyhint="go" aria-label="Address or place"><button class="save">Show route</button></form>
+ <div class="big" id="places"></div></dialog>
+
+<dialog id="dCall"><div class="head"><h2>Call</h2><button data-x>Close</button></div>
+ <div class="big" id="people"></div>
+ <form class="row" id="fDial" style="margin-top:14px"><input id="dial" type="tel" placeholder="Other number" aria-label="Phone number"><button class="save">Call</button></form></dialog>
+
+<dialog id="dSet"><div class="head"><h2>Settings</h2><button data-x>Done</button></div>
+ <p>Everything here is stored only on this phone.</p>
+ <h3>Favourite places</h3><div id="lPlaces"></div>
+ <form class="row" id="fPlace"><input id="pn" placeholder="Name, e.g. Home" aria-label="Place name" required><input id="pa" placeholder="Address" aria-label="Address" required><button class="save">Add</button></form>
+ <h3>Favourite people</h3><div id="lPeople"></div>
+ <form class="row" id="fPerson"><input id="cn" placeholder="Name" aria-label="Person's name" required><input id="ct" type="tel" placeholder="+41 79 …" aria-label="Phone number" required><button class="save">Add</button></form>
+ <h3>Side shortcuts</h3>
+ <p>Pick an app. For one that isn't listed, make an “Open App” shortcut in Apple's Shortcuts app, choose “Apple Shortcut” here and type its exact name.</p>
+ <form id="fSlots"></form>
+ <h3>Spotify controls (optional)</h3>
+ <p>Shows the current song with play, pause and skip. Needs Spotify Premium. At developer.spotify.com/dashboard create an app, tick “Web API”, and add this exact Redirect URI:</p>
+ <p id="ruri" style="color:#fff;overflow-wrap:anywhere"></p>
+ <form class="row" id="fSp"><input id="cid" placeholder="Client ID" autocomplete="off" autocapitalize="off" aria-label="Spotify Client ID"><button class="save">Connect</button><button type="button" id="spOff" hidden>Disconnect</button></form>
+</dialog>
+<div id="toast" role="status" popover="manual"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('md.'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('md.'+k,JSON.stringify(v))}catch{toast('Could not save on this phone')}};
+let tt;function toast(t){const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{e.hidePopover()}catch{}},3500)}
+const el=(t,txt,fn)=>{const e=document.createElement(t);e.textContent=txt;if(fn)e.onclick=fn;if(t==='button')e.type='button';return e};
+const open=u=>{location.href=u};
+
+/* clock */
+const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+tick();setInterval(tick,5000);
+
+/* saved lists */
+let places=load('places',[]),people=load('people',[]),slots=load('slots',[{app:'whatsapp'},{app:''}]);
+const APPS={'':['Add app',''],whatsapp:['WhatsApp','whatsapp://'],waze:['Waze','waze://'],messages:['Messages','sms:'],applemaps:['Apple Maps','maps://'],shortcut:['Apple Shortcut',''],link:['Web link','']};
+let speed=0,seen=0;const moving=()=>speed>10&&Date.now()-seen<10000;
+const typing=()=>moving()?(toast('Stop first to type or change settings'),false):true;
+
+function lists(){
+ const P=$('places'),C=$('people');P.replaceChildren();C.replaceChildren();
+ for(const p of places)P.append(el('button',p.n,()=>{$('dNav').close();route(p.a)}));
+ for(const c of people)C.append(el('button',c.n,()=>open('tel:'+tel(c.t))));
+ if(!places.length)P.append(el('p','Save places like Home and Work in Settings to get one-tap buttons here.'));
+ if(!people.length)C.append(el('p','Save people in Settings to get one-tap buttons here.'));
+ for(const b of P.querySelectorAll('button'))b.style.setProperty('--c','var(--green)');
+ for(const b of C.querySelectorAll('button'))b.style.setProperty('--c','var(--blue)');
+ const edit=(box,arr,key,sub)=>{box.replaceChildren();arr.forEach((x,i)=>{const d=el('div','');d.className='item';d.append(el('span',x.n+' · '+x[sub]),el('button','Remove',()=>{arr.splice(i,1);save(key,arr);lists()}));box.append(d)})};
+ edit($('lPlaces'),places,'places','a');edit($('lPeople'),people,'people','t');
+}
+const tel=t=>t.replace(/[^\d+*#]/g,'').replace(/#/g,'%23');
+$('fPlace').onsubmit=e=>{e.preventDefault();places.push({n:$('pn').value.trim(),a:$('pa').value.trim()});save('places',places);e.target.reset();lists()};
+$('fPerson').onsubmit=e=>{e.preventDefault();people.push({n:$('cn').value.trim(),t:$('ct').value.trim()});save('people',people);e.target.reset();lists()};
+$('fDial').onsubmit=e=>{e.preventDefault();const t=tel($('dial').value);if(t&&typing())open('tel:'+t)};
+
+/* side shortcuts */
+const ICON='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l6-6M10 9h5v5"/></svg>',PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+function drawSlots(){
+ slots.forEach((s,i)=>{const b=$('s'+i);b.innerHTML=s.app?ICON:PLUS;b.append(el('span',s.label||(APPS[s.app]||APPS[''])[0]));
+  b.onclick=()=>{
+   if(!s.app)return settings();
+   if(s.app==='shortcut')return s.v?open('shortcuts://run-shortcut?name='+encodeURIComponent(s.v)):settings();
+   if(s.app==='link'){const u=(s.v||'').trim();return /^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^(javascript|data|blob|file|vbscript):/i.test(u)?open(u):toast('That link does not look right')}
+   open(APPS[s.app][1])}});
+ const f=$('fSlots');f.replaceChildren();
+ slots.forEach((s,i)=>{const r=el('div','');r.className='row';const sel=document.createElement('select');sel.setAttribute('aria-label','Shortcut '+(i+1));
+  for(const k in APPS){const o=el('option',k?APPS[k][0]:'Empty');o.value=k;o.selected=k===s.app;sel.append(o)}
+  const lab=document.createElement('input'),v=document.createElement('input');lab.placeholder='Button label';v.placeholder=s.app==='link'?'https://…':'Exact shortcut name';v.autocapitalize='off';lab.setAttribute('aria-label','Label');v.setAttribute('aria-label','Shortcut name or link');
+  lab.value=s.label||'';v.value=s.v||'';lab.hidden=!s.app;v.hidden=!['shortcut','link'].includes(s.app);
+  sel.onchange=()=>{slots[i]={app:sel.value};save('slots',slots);drawSlots()};
+  lab.onchange=()=>{s.label=lab.value.trim();save('slots',slots);drawSlots()};v.onchange=()=>{s.v=v.value.trim();save('slots',slots);drawSlots()};
+  r.append(sel,lab,v);f.append(r)});
+}
+$('fSlots').onsubmit=e=>e.preventDefault();
+
+/* map: a new Google Maps frame loads hidden, then replaces the old one */
+let pos=null,last=null,lastT=0,dest='',mode='follow',loading=null;
+const ll=p=>p.lat.toFixed(5)+','+p.lng.toFixed(5);
+function show(url){
+ if(loading)loading.remove();
+ const f=document.createElement('iframe');loading=f;f.title='Google Maps';f.src=url;f.allow='geolocation';
+ f.onload=()=>{if(loading!==f)return;loading=null;f.classList.add('on');$('msg').hidden=true;$('mapbar').hidden=false;setTimeout(()=>{for(const o of $('map').querySelectorAll('iframe.on'))if(o!==f)o.remove()},900)};
+ $('map').insertBefore(f,$('mapbar'));
+}
+const me=()=>{if(!pos)return;last=pos;lastT=Date.now();show('https://www.google.com/maps?q='+ll(pos)+'&z=16&output=embed')};
+const dist=(a,b)=>Math.hypot((a.lat-b.lat)*111320,(a.lng-b.lng)*111320*Math.cos(a.lat*Math.PI/180));
+function route(a){
+ dest=a;mode='route';$('go').hidden=false;
+ show('https://www.google.com/maps?'+(pos?'saddr='+ll(pos)+'&':'')+(pos?'daddr=':'q=')+encodeURIComponent(a)+'&output=embed');
+ $('mapbar').hidden=false;if(!pos)startGps();
+}
+$('go').onclick=()=>open('comgooglemaps://?daddr='+encodeURIComponent(dest)+'&directionsmode=driving');
+$('follow').onclick=()=>{mode='follow';pos?me():startGps()};
+$('fGo').onsubmit=e=>{e.preventDefault();const v=$('goText').value.trim();if(v&&typing()){$('goText').blur();$('dNav').close();route(v)}};
+let watch=null,lock=null;
+function startGps(){
+ if(!navigator.geolocation)return $('msgt').textContent='This phone gives no location here';
+ $('msgt').textContent='Finding your position…';awake();
+ if(watch!==null)navigator.geolocation.clearWatch(watch);
+ watch=navigator.geolocation.watchPosition(g=>{
+  pos={lat:g.coords.latitude,lng:g.coords.longitude};seen=Date.now();speed=Math.max(0,(g.coords.speed||0)*3.6);
+  $('spd').textContent=g.coords.speed==null?'–':Math.round(speed);
+  if(mode==='follow'&&!loading&&(!last||(dist(pos,last)>120&&Date.now()-lastT>10000)))me();
+ },e=>{const t=e.code===1?'Location is off. Allow it: Settings › Privacy & Security › Location Services › Safari Websites':'No GPS signal yet';$('msgt').textContent=t;if($('msg').hidden)toast(t)},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+}
+$('start').onclick=startGps;
+setInterval(()=>{if(seen&&Date.now()-seen>10000)$('spd').textContent='–'},2000);
+async function awake(){try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(watch!==null){awake();startGps()}poll()}});
+
+/* dialogs */
+const settings=()=>{if(typing())$('dSet').showModal()};
+$('bNav').onclick=()=>$('dNav').showModal();$('bCall').onclick=()=>$('dCall').showModal();$('gear').onclick=settings;
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const i of['bMus','now','openSp'])$(i).onclick=()=>open('spotify:');
+
+/* Spotify Web API, PKCE sign-in: no secret is stored in this file */
+const here=location.origin+location.pathname;$('ruri').textContent=here;
+let tok=load('tok',null),playing=false;$('cid').value=load('cid','');
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+$('fSp').onsubmit=async e=>{e.preventDefault();const id=$('cid').value.trim();if(!/^[0-9a-f]{32}$/i.test(id))return toast('The Client ID is 32 letters and numbers');
+ if(!window.crypto?.subtle)return toast('Open the app from its https address first');
+ save('cid',id);const v=b64(crypto.getRandomValues(new Uint8Array(48))),st=b64(crypto.getRandomValues(new Uint8Array(12)));save('pk',{v,st});
+ const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ open('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:here,scope:'user-read-playback-state user-modify-playback-state',code_challenge_method:'S256',code_challenge:c,state:st}))};
+$('spOff').onclick=()=>{tok=null;save('tok',null);spUi();toast('Spotify disconnected')};
+async function token(body){
+ const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:load('cid',''),...body})});
+ if(!r.ok){if(r.status===400){tok=null;save('tok',null);spUi();toast('Spotify needs connecting again')}throw Error('token')}
+ const j=await r.json();tok={a:j.access_token,r:j.refresh_token||tok?.r,x:Date.now()+(j.expires_in-60)*1000};save('tok',tok)}
+let refreshing=null;
+async function api(m,p){if(Date.now()>tok.x)await(refreshing??=token({grant_type:'refresh_token',refresh_token:tok.r}).finally(()=>refreshing=null));
+ return fetch('https://api.spotify.com/v1/me/player'+p,{method:m,headers:{Authorization:'Bearer '+tok.a}})}
+function spUi(){$('ctl').hidden=!tok;$('openSp').hidden=!!tok;$('spOff').hidden=!tok;if(!tok){$('song').textContent='Spotify';$('artist').textContent='Tap to open';$('art').hidden=true}}
+let wait=0;
+async function poll(){if(!tok||document.hidden||Date.now()<wait)return;try{
+ const r=await api('GET','');if(r.status===429){wait=Date.now()+(+r.headers.get('Retry-After')||30)*1000;return}
+ const j=r.status===200?await r.json():null,t=j?.item;playing=!!j?.is_playing;
+ $('ppi').setAttribute('d',playing?'M7 4h3v16H7zM14 4h3v16h-3z':'M7 4v16l13-8z');
+ $('song').textContent=t?.name||'Nothing playing';$('artist').textContent=t?(t.artists?.map(a=>a.name).join(', ')||t.show?.name||''):'Tap to open Spotify';
+ const im=t?.album?.images||t?.images,u=im?.[1]?.url||im?.[0]?.url;$('art').hidden=!u;if(u&&$('art').src!==u)$('art').src=u}catch{}}
+async function cmd(m,p){try{const r=await api(m,p);if(r.status===404)toast('Open Spotify and press play once');else if(r.status===403)toast('Spotify refused that. Premium is needed');setTimeout(poll,500)}catch{toast('No connection to Spotify')}}
+$('prev').onclick=()=>cmd('POST','/previous');$('next').onclick=()=>cmd('POST','/next');$('pp').onclick=()=>cmd('PUT',playing?'/pause':'/play');
+async function back(){const q=new URLSearchParams(location.search);if(!q.has('state'))return;const pk=load('pk',null);history.replaceState(null,'',here);save('pk',null);
+ if(!q.get('code')||pk?.st!==q.get('state'))return toast('Spotify was not connected');
+ try{await token({grant_type:'authorization_code',code:q.get('code'),redirect_uri:here,code_verifier:pk.v});toast('Spotify connected')}catch{toast('Spotify was not connected')}}
+
+lists();drawSlots();back().then(()=>{spUi();poll()});setInterval(poll,5000);
+}
+</script>
+</body>
+</html>
