@@ -228,16 +228,19 @@ $('imp').onchange=async()=>{const f=$('imp').files[0];if(f)setContacts(vcards(aw
 $('cDel').onclick=()=>{contacts=[];save('contacts',contacts);drawContacts();toast('Contacts deleted from this app')};
 if('contacts'in navigator&&navigator.contacts?.select){$('pickB').hidden=false;$('pickB').onclick=async()=>{try{for(const c of await navigator.contacts.select(['name','tel'],{multiple:true}))if(c.tel?.[0])people.push({n:c.name?.[0]||c.tel[0],t:c.tel[0]});save('people',people);lists()}catch{toast('Could not open contacts')}}}
 
-/* place search: OpenStreetMap Nominatim, then Photon if that finds nothing */
-async function getJson(u,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+/* place search: swisstopo for Switzerland, Photon (OpenStreetMap) for everywhere */
+async function getJson(u,o,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 let sid=0;
 async function search(q,box,pick){
  q=q.trim();if(!q)return;const my=++sid;box.replaceChildren(el('p','Searching…'));let res=[],fail=0;
- try{const b=pos?'&viewbox='+[pos.lng-1,pos.lat+.7,pos.lng+1,pos.lat-.7].map(x=>x.toFixed(2)):'';
-  res=(await getJson('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q='+encodeURIComponent(q)+b)).map(x=>({a:x.display_name,ll:[+x.lon,+x.lat]}))}catch{fail++}
- if(!res.length)try{res=(await getJson('https://photon.komoot.io/api/?limit=5&q='+encodeURIComponent(q)+(pos?'&lat='+pos.lat.toFixed(2)+'&lon='+pos.lng.toFixed(2):''))).features.map(f=>{const p=f.properties;return{a:[...new Set([p.name,[p.street,p.housenumber].filter(Boolean).join(' '),[p.postcode,p.city].filter(Boolean).join(' '),p.country].filter(Boolean))].join(', '),ll:f.geometry.coordinates}})}catch{fail++}
+const e=encodeURIComponent(q),strip=s=>new DOMParser().parseFromString(s,'text/html').body.textContent.replace(/\s+/g,' ').trim();
+ const [ch,ph]=await Promise.allSettled([
+  getJson('https://api3.geo.admin.ch/rest/services/api/SearchServer?type=locations&sr=4326&limit=4&origins=address,gazetteer,gg25,zipcode&searchText='+e,{},7000).then(j=>j.results.map(x=>({a:strip(x.attrs.label)+', Switzerland',ll:[x.attrs.lon,x.attrs.lat]}))),
+  getJson('https://photon.komoot.io/api/?limit=5&q='+e+(pos?'&lat='+pos.lat.toFixed(2)+'&lon='+pos.lng.toFixed(2):''),{},7000).then(j=>j.features.map(f=>{const p=f.properties;return{a:[...new Set([p.name,[p.street,p.housenumber].filter(Boolean).join(' '),[p.postcode,p.city].filter(Boolean).join(' '),p.country].filter(Boolean))].join(', '),ll:f.geometry.coordinates}}))]);
+ fail=(ch.status!=='fulfilled')+(ph.status!=='fulfilled');const A=ch.value||[],B=ph.value||[];res=/\d/.test(q)?[...A,...B]:[...B,...A];
+ res=res.filter((r,i)=>res.findIndex(o=>dist({lng:r.ll[0],lat:r.ll[1]},{lng:o.ll[0],lat:o.ll[1]})<40)===i).slice(0,7);
  if(my!==sid)return;box.replaceChildren();
- if(!res.length)return box.append(el('p',fail===2?'Search is not reachable. Check your connection.':'Nothing found. Try adding the town.'));
+ if(!res.length){const g=el('button','Search in Google Maps',()=>open('comgooglemaps://?q='+encodeURIComponent(q)));return box.append(el('p',fail===2?'Search is not reachable. Check your connection.':fail?'Nothing found. Part of the search is not reachable right now.':'Nothing found. Try adding the town.'),g)}
  for(const r of res){const d=el('div','');d.className='hit';const [n,...rest]=r.a.split(', ');const b=el('button',n,()=>pick(r));b.append(el('small',rest.join(', ')+(pos?' · '+km(dist(pos,{lng:r.ll[0],lat:r.ll[1]})):'')));d.append(b);box.append(d)}
 }
 const km=m=>m<950?Math.max(0,Math.round(m/10)*10)+' m':(m<9950?(m/1000).toFixed(1):Math.round(m/1000))+' km';
